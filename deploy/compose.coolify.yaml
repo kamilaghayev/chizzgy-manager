@@ -1,0 +1,34 @@
+# Coolify: use this file (not compose.yaml). Coolify already terminates TLS —
+# do not run the Caddy `proxy` service from compose.yaml.
+services:
+  orbit:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      args:
+        ORBIT_VERSION: ${ORBIT_VERSION:-0.6.0}
+    image: ${ORBIT_IMAGE:-orbit:local}
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 40s
+    # Coolify Traefik attaches to this port (no host bind).
+    ports:
+      - "8080"
+    environment:
+      ORBIT_ENV: production
+      ORBIT_PUBLIC_ORIGIN: https://${ORBIT_DOMAIN:?Set ORBIT_DOMAIN in Coolify}
+      # Coolify proxy lives on Docker private ranges; include loopback for healthchecks.
+      ORBIT_TRUSTED_PROXIES: ${ORBIT_TRUSTED_PROXIES:-10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,127.0.0.1/32}
+      ORBIT_APP_KEY: ${ORBIT_APP_KEY:?Set ORBIT_APP_KEY in Coolify}
+    volumes:
+      - type: tmpfs
+        target: /tmp
+        tmpfs:
+          size: 67108864
+      - orbit-data:/var/lib/orbit
+      - orbit-backups:/var/backups/orbit
+volumes:
+  orbit-data:
+  orbit-backups:
