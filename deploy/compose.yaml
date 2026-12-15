@@ -10,7 +10,6 @@ services:
     read_only: true
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
-    tmpfs: [/tmp:size=64m,mode=1777]
     stop_grace_period: 40s
     environment:
       ORBIT_ENV: production
@@ -34,6 +33,11 @@ services:
     # network). Do not set "userland-proxy": false: it breaks IPv6 for every container on the host.
     # ports: ['25:2525']
     volumes:
+      # Long form tmpfs: Coolify breaks short options like `/tmp:size=64m,mode=1777`.
+      - type: tmpfs
+        target: /tmp
+        tmpfs:
+          size: 67108864
       - orbit-data:/var/lib/orbit
       - orbit-backups:/var/backups/orbit
       # - ./mail-tls:/etc/orbit/mail-tls:ro             # mail certificate, readable by UID 65532
