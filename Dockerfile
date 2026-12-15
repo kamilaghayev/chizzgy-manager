@@ -29,16 +29,13 @@ COPY apps/server/migrations/ apps/server/migrations/
 COPY packages/api/embed.go packages/api/
 COPY packages/api/src/generated/openapi.json packages/api/src/generated/
 COPY apps/web/embed.go apps/web/embed_none.go apps/web/
-COPY apps/web/package.json apps/web/package.json
 COPY --from=web /src/apps/web/dist/ apps/web/dist/
-# CI passes ORBIT_VERSION; Coolify and plain `docker build` fall back to apps/web/package.json (scripts/version.sh).
-ARG ORBIT_VERSION=
-ARG TARGETOS TARGETARCH
+# `[workspace.package] version` in Cargo.toml (scripts/version.sh), as the Rust image: schema_migrations records it.
+ARG ORBIT_VERSION TARGETOS TARGETARCH
+RUN test -n "$ORBIT_VERSION" || { echo 'Set --build-arg ORBIT_VERSION=$(scripts/version.sh)' >&2; exit 1; }
 RUN --mount=type=cache,target=/root/.cache/go-build \
-    VERSION="${ORBIT_VERSION:-$(sed -n 's/.*"version": "\([^"]*\)".*/\1/p' apps/web/package.json | head -n1)}" \
-    && test -n "$VERSION" \
-    && CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -tags webdist \
-      -ldflags "-s -w -X main.version=$VERSION" -o /orbit ./server/cmd/orbit
+    CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -tags webdist \
+      -ldflags "-s -w -X main.version=$ORBIT_VERSION" -o /orbit ./server/cmd/orbit
 
 FROM alpine:3.23
 RUN apk add --no-cache bash ca-certificates tzdata postgresql-client sqlite \
