@@ -86,6 +86,11 @@ var dockerGateway = netip.MustParseAddr("172.17.0.1")
 // Variables that scripts and tests use, not the server.
 var ignoredEnvPrefixes = []string{"ORBIT_DEV_", "ORBIT_TEST_"}
 
+// Build-time / deploy-UI keys that must not configure the running server.
+var ignoredEnvKeys = map[string]struct{}{
+	"ORBIT_VERSION": {},
+}
+
 type Config struct {
 	Environment EnvironmentMode
 	HTTP        HTTPConfig
@@ -875,7 +880,9 @@ func applyEnvironment(config *Config, env map[string]string) error {
 				break
 			}
 			if strings.HasPrefix(key, "ORBIT_") && !hasAnyPrefix(key, ignoredEnvPrefixes) {
-				err = &UnknownEnvironmentError{Key: key}
+				if _, ignored := ignoredEnvKeys[key]; !ignored {
+					err = &UnknownEnvironmentError{Key: key}
+				}
 			}
 		}
 		if err != nil {

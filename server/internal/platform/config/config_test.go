@@ -109,6 +109,9 @@ func TestUnknownAndIgnoredVariables(t *testing.T) {
 	if err == nil || err.Error() != "unknown Orbit environment setting ORBIT_DATABSE_PATH" {
 		t.Fatal(err)
 	}
+	if _, err := FromEnvironment(production(map[string]string{"ORBIT_VERSION": "0.6.0"})); err != nil {
+		t.Fatal(err)
+	}
 }
 
 func TestDataSettings(t *testing.T) {
