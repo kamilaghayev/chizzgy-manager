@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import { ApiProblem } from '@orbit/api/problem'
+import { BrandMark } from '@/components/common/BrandMark'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/ui/password-input'
@@ -23,8 +24,7 @@ export function AuthCard({ children, className }: { children: React.ReactNode; c
 }
 
 export function AuthBrand() {
-  // 22px keeps the 11-unit pixel logo on whole device pixels.
-  return <span className="flex items-center gap-2 text-[0.8125rem] font-bold tracking-[0.08em] text-primary uppercase"><img src="/logo.svg" alt="" className="size-[22px]" />Orbit</span>
+  return <span className="flex items-center gap-2 text-[0.8125rem] font-bold tracking-[0.08em] text-primary uppercase"><BrandMark size={22} />Chizzgy</span>
 }
 
 /** Header, an inset panel with the fields and actions, and an optional footer row (Coolify's sign-in layout). */

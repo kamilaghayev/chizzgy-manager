@@ -48,8 +48,8 @@ export function CustomizeHomeSheet({ visible, onClose, layout, loaded, failed, o
       )}
       <ScrollView bounces={false} contentContainerClassName="gap-4">
         <View className="gap-2">
-          <LabelTip label="Open Orbit on" text="The page the app shows when you open it. A link or a notification still opens its own page." />
-          <View accessibilityRole="radiogroup" accessibilityLabel="Open Orbit on" className={`rounded-lg shadow-[0_0_0_1px_var(--color-border)] ${startLocked ? 'opacity-50' : ''}`}>
+          <LabelTip label="Open Chizzgy on" text="The page the app shows when you open it. A link or a notification still opens its own page." />
+          <View accessibilityRole="radiogroup" accessibilityLabel="Open Chizzgy on" className={`rounded-lg shadow-[0_0_0_1px_var(--color-border)] ${startLocked ? 'opacity-50' : ''}`}>
             {START_PAGES.map((page, index) => (
               <Pressable
                 key={page}

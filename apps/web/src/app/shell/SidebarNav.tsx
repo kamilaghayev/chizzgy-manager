@@ -74,10 +74,10 @@ export function SidebarNavTile({ icon: Icon, tone, children }: { icon?: SidebarN
 
 const SidebarNavCollapsed = createContext(false)
 
-/** Installation admins of a self-hosted server only: a newer Orbit release is out. Opens its GitHub release page. */
+/** Installation admins of a self-hosted server only: a newer Chizzgy release is out. Opens its GitHub release page. */
 function UpdateAvailableItem() {
   const collapsed = useContext(SidebarNavCollapsed)
-  // Orbit Cloud does not check for updates: ask only a self-hosted server
+  // Chizzgy Cloud does not check for updates: ask only a self-hosted server
   const options = useAuthOptions().data
   const update = useUpdateStatus(options !== undefined && !options.billing_enabled).data
   if (!update?.latest_version || !update.release_url) return null
@@ -104,7 +104,7 @@ function UpdateAvailableItem() {
   )
 }
 
-/** Installation admins only, self-hosted or Orbit Cloud: open instance problems. Opens Admin → Alerts. */
+/** Installation admins only, self-hosted or Chizzgy Cloud: open instance problems. Opens Admin → Alerts. */
 function AdminAlertsItem({ onNavigate }: { onNavigate?: () => void }) {
   const collapsed = useContext(SidebarNavCollapsed)
   const count = useAdminAlerts(true).data?.length ?? 0
@@ -606,7 +606,7 @@ export function SidebarNav({
   mailBadge?: number
   /** Mail is on for the server; off, Mail shows as Coming soon. */
   mailEnabled?: boolean
-  /** Mail shows a "Beta" pill (Orbit Cloud). */
+  /** Mail shows a "Beta" pill (Chizzgy Cloud). */
   mailBeta?: boolean
   /** Chat has an unread message, with or without a count. */
   chatUnread?: boolean

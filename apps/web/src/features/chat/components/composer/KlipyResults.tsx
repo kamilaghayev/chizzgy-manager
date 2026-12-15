@@ -26,7 +26,7 @@ export function KlipyResults({ workspaceId, catalog, search, onPick }: { workspa
     const off = results.error instanceof ApiProblem && results.error.code === 'klipy_not_configured'
     return (
       <div data-slot="klipy-error" role="alert" className="flex flex-col items-center gap-2 px-3 py-8 text-center text-sm text-muted-foreground">
-        <p>{off ? `${gifs ? 'GIFs' : 'Stickers'} from KLIPY are turned off on this Orbit.` : `KLIPY did not answer. ${gifs ? 'GIFs' : 'Stickers'} could not load.`}</p>
+        <p>{off ? `${gifs ? 'GIFs' : 'Stickers'} from KLIPY are turned off on this Chizzgy.` : `KLIPY did not answer. ${gifs ? 'GIFs' : 'Stickers'} could not load.`}</p>
         {off ? null : (
           <Button variant="outline" size="sm" onClick={() => void results.refetch()}>
             Try again

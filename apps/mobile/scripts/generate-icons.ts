@@ -1,5 +1,5 @@
 /**
- * Writes src/ui/icons.gen.ts with the Outline SVG markup of the reicon icons the web chrome uses, and the Orbit logo.
+ * Writes src/ui/icons.gen.ts with the Outline SVG markup of the reicon icons the web chrome uses, and the Chizzgy logo.
  * reicon-react renders through React DOM, so the app renders this markup with react-native-svg instead.
  * Run: bun apps/mobile/scripts/generate-icons.ts
  */

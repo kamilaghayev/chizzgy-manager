@@ -7,7 +7,7 @@ import { InfoTip } from '@/components/common/InfoTip'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { DEFAULT_HOME_LAYOUT, HOME_SECTION_LABELS, START_PAGE_LABELS, moveSection, type HomeLayout, type HomeSection, type HomeSectionId, type StartPage } from '../homeLayout'
 
-/** Sets the page Orbit opens on (for the user, or for this device only), shows, hides and orders the Home sections,
+/** Sets the page Chizzgy opens on (for the user, or for this device only), shows, hides and orders the Home sections,
  *  and sets one or two columns. Each change saves at once. */
 export function CustomizeHomeDialog({ layout, loaded, failed, onRetry, sections, listed, onChange, startChoices, start, deviceStart, onDeviceStartChange }: {
   layout: HomeLayout
@@ -23,7 +23,7 @@ export function CustomizeHomeDialog({ layout, loaded, failed, onRetry, sections,
   onChange: (layout: HomeLayout) => void
   /** The start pages this build can open. */
   startChoices: readonly StartPage[]
-  /** The page Orbit opens on here (startPageOf). */
+  /** The page Chizzgy opens on here (startPageOf). */
   start: StartPage
   /** This device's own start page; `null` follows the user's. */
   deviceStart: string | null
@@ -52,10 +52,10 @@ export function CustomizeHomeDialog({ layout, loaded, failed, onRetry, sections,
         )}
         <div className="flex items-center justify-between gap-3">
           <span className="flex items-center gap-1.5 text-[0.8125rem] font-medium">
-            Open Orbit on <InfoTip text="The page Orbit shows when you open it. A link to another page still opens that page." />
+            Open Chizzgy on <InfoTip text="The page Chizzgy shows when you open it. A link to another page still opens that page." />
           </span>
           <Select items={startItems} value={start} disabled={!deviceOnly && !loaded} onValueChange={(value) => setStart(value as StartPage)}>
-            <SelectTrigger size="sm" aria-label="Open Orbit on" className="w-32">
+            <SelectTrigger size="sm" aria-label="Open Chizzgy on" className="w-32">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

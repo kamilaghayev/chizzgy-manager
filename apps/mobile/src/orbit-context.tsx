@@ -66,7 +66,7 @@ export function OrbitProvider({ children, noWorkspace }: { children: ReactNode; 
 }
 
 /**
- * Orbit Cloud: the first screen waits for the billing state, so the trial or read-only line above the dock is there
+ * Chizzgy Cloud: the first screen waits for the billing state, so the trial or read-only line above the dock is there
  * from the start and does not push the screen up when it arrives. A failed request does not hold the app.
  */
 function BillingReady({ children }: { children: ReactNode }) {

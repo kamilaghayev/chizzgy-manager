@@ -37,7 +37,7 @@ export function TopBar() {
     <View className="flex-row items-center justify-between gap-4 border-b border-border bg-card px-4 py-3" style={{ paddingTop: 12 + insets.top, paddingLeft: 16 + insets.left, paddingRight: 16 + insets.right }}>
       <View className="min-w-0 flex-1 flex-row items-center gap-2.5">
         <Pressable accessibilityRole="link" accessibilityLabel="Home" onPress={() => router.navigate('/')} className="size-8 items-center justify-center rounded-lg bg-muted active:opacity-80">
-          <SvgXml xml={logo} width={18} height={18} />
+          <SvgXml xml={logo} width={18} height={18} color={colors.foreground} />
         </Pressable>
         <Pressable
           accessibilityRole="button"

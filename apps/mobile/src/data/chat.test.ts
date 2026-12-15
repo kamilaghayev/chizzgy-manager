@@ -132,11 +132,11 @@ test('unread without a count: a channel with only messages that do not mention y
 
 test('DM titles and mention tokens use names', () => {
   const people = [
-    { id: 'me', name: 'Orbit Developer' },
+    { id: 'me', name: 'Chizzgy Developer' },
     { id: 'ada', name: 'Ada Lovelace' },
   ]
   expect(conversationTitle(CONVERSATIONS[5]!, people, 'me')).toBe('Ada Lovelace')
-  expect(conversationTitle(CONVERSATIONS[6]!, people, 'me')).toBe('Orbit Developer (you)')
+  expect(conversationTitle(CONVERSATIONS[6]!, people, 'me')).toBe('Chizzgy Developer (you)')
   expect(decodeMentions('hi <@ada> see <#general>, <!here> <@zed>', people, [{ id: 'general', name: 'general' }])).toBe('hi @Ada Lovelace see #general, @here @unknown')
 })
 
@@ -223,9 +223,9 @@ test('channel names are typed lowercase with hyphens, and sent without a trailin
 })
 
 test('a new message offers yourself first, then the others by name, without suspended people', () => {
-  const members = [member('zoe', 'Zoe'), member('me', 'Orbit Dev'), member('ada', 'Ada'), member('old', 'Old', { suspended_at: '2026-01-01T00:00:00Z' })]
+  const members = [member('zoe', 'Zoe'), member('me', 'Chizzgy Dev'), member('ada', 'Ada'), member('old', 'Old', { suspended_at: '2026-01-01T00:00:00Z' })]
   expect(messageablePeople(members, [], 'me')).toEqual([
-    { id: 'me', name: 'Orbit Dev (you)' },
+    { id: 'me', name: 'Chizzgy Dev (you)' },
     { id: 'ada', name: 'Ada' },
     { id: 'zoe', name: 'Zoe' },
   ])

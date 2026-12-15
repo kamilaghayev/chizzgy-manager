@@ -105,7 +105,7 @@ export interface PageEditorComments {
 }
 
 
-/** "Comment" in the formatting toolbar (BlockNote says "Add comment"); Orbit's comment field placeholders. */
+/** "Comment" in the formatting toolbar (BlockNote says "Add comment"); Chizzgy's comment field placeholders. */
 const dictionary = {
   ...en,
   formatting_toolbar: { ...en.formatting_toolbar, comment: { tooltip: 'Comment' } },

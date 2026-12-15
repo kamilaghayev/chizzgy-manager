@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router'
 import { Add, SidebarRight2 } from 'reicon-react'
 import { cn } from 'cn'
+import { BrandMark } from '@/components/common/BrandMark'
 import { SideSheet, SideSheetContent } from '@/components/common/SideSheet'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { MenuSurfaceContext } from '@/components/ui/menuSurface'
@@ -50,9 +51,9 @@ export function NoWorkspaceShell() {
         style={sidebarTheme.style}
       >
         <MenuSurfaceContext value={menuSurface}>
-          {/* the workspace switcher's look, with Orbit in place of a workspace name */}
+          {/* the workspace switcher's look, with Chizzgy in place of a workspace name */}
           <div className="mb-2 flex h-12 shrink-0 items-center px-1.5">
-            <Link to={home} className="truncate text-[1.0625rem] font-bold tracking-[-0.02em] text-foreground">Orbit</Link>
+            <Link to={home} className="truncate text-[1.0625rem] font-bold tracking-[-0.02em] text-foreground">Chizzgy</Link>
           </div>
           {createWorkspace}
           {links}
@@ -66,9 +67,9 @@ export function NoWorkspaceShell() {
         <header className="hidden shrink-0 items-center justify-between gap-4 border-b border-border bg-card px-4 py-3 max-[899px]:flex">
           <Link to={home} className="flex min-w-0 flex-1 items-center gap-2.5">
             <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted">
-              <img src="/logo.svg" alt="" className="size-[18px]" />
+              <BrandMark size={18} />
             </span>
-            <span className="truncate text-[0.8125rem] font-semibold text-foreground">Orbit</span>
+            <span className="truncate text-[0.8125rem] font-semibold text-foreground">Chizzgy</span>
           </Link>
           <div className="flex shrink-0 items-center gap-1">
             <UserMenu topbar />

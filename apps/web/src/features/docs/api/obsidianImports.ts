@@ -102,7 +102,7 @@ export function uploadImportArchive<T>(url: string, file: File, { onProgress, si
     }
     const request = new XMLHttpRequest()
     request.open('POST', url)
-    request.setRequestHeader('X-Orbit-Contract', CONTRACT_ID)
+    request.setRequestHeader('X-Chizzgy-Contract', CONTRACT_ID)
     request.withCredentials = true
     request.responseType = 'json'
     request.upload.onprogress = (event) => {

@@ -56,7 +56,7 @@ export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
         <EmptyState
           icon="danger"
           title="Something went wrong"
-          description="This part of Orbit stopped working. Try again, or restart the app."
+          description="This part of Chizzgy stopped working. Try again, or restart the app."
           action={<Button label="Try again" onPress={() => void retry()} />}
         />
       </View>
@@ -171,7 +171,7 @@ function SessionOffline({ server }: { server: string }) {
       <View accessibilityRole="alert" className="max-w-[384px] items-center gap-4">
         <OrbitLoader />
         <View className="items-center gap-1.5">
-          <Text className="text-center font-noto-semibold text-[18px] leading-[28px]">Orbit is unavailable</Text>
+          <Text className="text-center font-noto-semibold text-[18px] leading-[28px]">Chizzgy is unavailable</Text>
           <Text className="text-center text-[14px] leading-[22.4px] text-muted-foreground">
             {`${server.replace(/^https?:\/\//, '')} could not verify this session. Check your connection and retry.`}
           </Text>

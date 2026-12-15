@@ -74,7 +74,7 @@ test('bucketPollInterval polls while files move either way', () => {
 test('bucketMovingText names the direction', () => {
   expect(bucketMovingText({ removing: false, checking: false, files_to_move: 0 })).toBeNull()
   expect(bucketMovingText({ removing: false, checking: false, files_to_move: 1 })).toBe('1 file left to move to your bucket.')
-  expect(bucketMovingText({ removing: true, checking: false, files_to_move: 12 })).toBe("12 files left to move back to Orbit's storage.")
+  expect(bucketMovingText({ removing: true, checking: false, files_to_move: 12 })).toBe("12 files left to move back to Chizzgy's storage.")
   expect(bucketMovingText({ removing: false, checking: true, files_to_move: 0 })).toBe('Checking which files to move…')
 })
 
@@ -85,7 +85,7 @@ test('bucketMovedText says done only after a move the admin started', () => {
   expect(bucketMovedText({ ...idle, removing: true }, 'remove')).toBeNull()
   expect(bucketMovedText({ ...idle, move_error: 'denied' }, 'save')).toBeNull()
   expect(bucketMovedText(idle, 'save')).toBe('Done. All files are in your bucket.')
-  expect(bucketMovedText(idle, 'remove')).toBe("Done. All files are back in Orbit's storage.")
+  expect(bucketMovedText(idle, 'remove')).toBe("Done. All files are back in Chizzgy's storage.")
 })
 
 test('a guest only becomes a member, and nobody becomes a guest', () => {
@@ -145,7 +145,7 @@ test('deleting the account sends the typed email and the password; owned workspa
 })
 
 test('the typed confirmation matches the email regardless of case and spaces', () => {
-  expect(confirmsEmail(' Me@Orbit.test ', 'me@orbit.test')).toBe(true)
+  expect(confirmsEmail(' Me@orbit.test ', 'me@orbit.test')).toBe(true)
   expect(confirmsEmail('me@orbit.tes', 'me@orbit.test')).toBe(false)
 })
 

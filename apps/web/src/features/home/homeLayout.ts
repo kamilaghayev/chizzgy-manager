@@ -15,7 +15,7 @@ export type HomeLayout = { start_page?: string; columns: number; sections: HomeS
 
 export const DEFAULT_HOME_LAYOUT: HomeLayout = { start_page: 'home', columns: 2, sections: [] }
 
-/** The pages Orbit can open on. Each app maps them to its own paths. */
+/** The pages Chizzgy can open on. Each app maps them to its own paths. */
 export const START_PAGES = ['home', 'tasks', 'docs', 'chat', 'mail', 'inbox'] as const
 export type StartPage = (typeof START_PAGES)[number]
 

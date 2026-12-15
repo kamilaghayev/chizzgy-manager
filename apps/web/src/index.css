@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/noto-sans";
@@ -31,183 +31,183 @@
 }
 
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-sans: var(--font-ui);
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
-    --color-sidebar-edge: var(--sidebar-edge);
-    --color-sidebar-wash: var(--sidebar-wash);
-    --color-sidebar-nav: var(--sidebar-nav);
-    --color-sidebar-nav-active: var(--sidebar-nav-active);
-    --color-sidebar-nav-muted: var(--sidebar-nav-muted);
-    --color-sidebar-tint: var(--sidebar-tint);
-    --color-sidebar-tint-foreground: var(--sidebar-tint-foreground);
-    --color-sidebar-popover: var(--sidebar-popover);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
-    --color-ring: var(--ring);
-    --color-input: var(--input);
-    --color-border: var(--border);
-    --color-destructive: var(--destructive);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-accent: var(--accent);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-muted: var(--muted);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-secondary: var(--secondary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-primary: var(--primary);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-popover: var(--popover);
-    --color-card-foreground: var(--card-foreground);
-    --color-card: var(--card);
-    --color-foreground: var(--foreground);
-    --color-background: var(--background);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
+  --font-heading: var(--font-sans);
+  --font-sans: var(--font-ui);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-edge: var(--sidebar-edge);
+  --color-sidebar-wash: var(--sidebar-wash);
+  --color-sidebar-nav: var(--sidebar-nav);
+  --color-sidebar-nav-active: var(--sidebar-nav-active);
+  --color-sidebar-nav-muted: var(--sidebar-nav-muted);
+  --color-sidebar-tint: var(--sidebar-tint);
+  --color-sidebar-tint-foreground: var(--sidebar-tint-foreground);
+  --color-sidebar-popover: var(--sidebar-popover);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.659 0.216 358.989);
-    --primary-foreground: oklch(1 0 0);
-    --secondary: oklch(0.967 0.001 286.375);
-    --secondary-foreground: oklch(0.21 0.006 285.885);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.809 0.105 251.813);
-    --chart-2: oklch(0.623 0.214 259.815);
-    --chart-3: oklch(0.546 0.245 262.881);
-    --chart-4: oklch(0.488 0.243 264.376);
-    --chart-5: oklch(0.424 0.199 265.638);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.659 0.216 358.989);
-    --sidebar-primary-foreground: oklch(1 0 0);
-    /* the selected row in a side list: the sidebar colour, a bit darker (lighter in dark mode) */
-    --sidebar-accent: color-mix(in oklch, var(--sidebar), black 6%);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
-    /* Coolify chrome: a faint neutral right edge in light mode, no brand wash */
-    --sidebar-edge: rgb(0 0 0 / 6%);
-    --sidebar-wash: transparent;
-    --sidebar-nav: oklch(0.4386 0 0);
-    --sidebar-nav-active: oklch(0.2046 0 0);
-    --sidebar-nav-muted: oklch(0.5103 0 0);
-    --sidebar-tint: var(--primary);
-    --sidebar-tint-foreground: var(--primary);
-    --sidebar-popover: var(--popover);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(51.698% 0.24814 274.186);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.967 0.001 286.375);
+  --secondary-foreground: oklch(0.21 0.006 285.885);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.809 0.105 251.813);
+  --chart-2: oklch(0.623 0.214 259.815);
+  --chart-3: oklch(0.546 0.245 262.881);
+  --chart-4: oklch(0.488 0.243 264.376);
+  --chart-5: oklch(0.424 0.199 265.638);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(53.271% 0.24344 281.083);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  /* the selected row in a side list: the sidebar colour, a bit darker (lighter in dark mode) */
+  --sidebar-accent: color-mix(in oklch, var(--sidebar), black 6%);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  /* Coolify chrome: a faint neutral right edge in light mode, no brand wash */
+  --sidebar-edge: rgb(0 0 0 / 6%);
+  --sidebar-wash: transparent;
+  --sidebar-nav: oklch(0.4386 0 0);
+  --sidebar-nav-active: oklch(0.2046 0 0);
+  --sidebar-nav-muted: oklch(0.5103 0 0);
+  --sidebar-tint: var(--primary);
+  --sidebar-tint-foreground: var(--primary);
+  --sidebar-popover: var(--popover);
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.659 0.216 358.989);
-    --primary-foreground: oklch(1 0 0);
-    --secondary: oklch(0.274 0.006 286.033);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.809 0.105 251.813);
-    --chart-2: oklch(0.623 0.214 259.815);
-    --chart-3: oklch(0.546 0.245 262.881);
-    --chart-4: oklch(0.488 0.243 264.376);
-    --chart-5: oklch(0.424 0.199 265.638);
-    /* Coolify's dark sidebar is brand-black (#120e1a); Orbit's brand is pink, so pink-black */
-    --sidebar: oklch(0.17 0.018 359);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.659 0.216 358.989);
-    --sidebar-primary-foreground: oklch(1 0 0);
-    --sidebar-accent: color-mix(in oklch, var(--sidebar), white 9%);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
-    /* the pink counterparts of Coolify's lavender (#a391ff, #b9adff) and its tinted sidebar menus */
-    --sidebar-tint: oklch(0.74 0.15 359);
-    --sidebar-tint-foreground: oklch(0.82 0.09 359);
-    --sidebar-edge: oklch(0.74 0.15 359 / 10%);
-    --sidebar-wash: oklch(0.659 0.216 358.989 / 9%);
-    --sidebar-nav: oklch(0.8 0.02 359);
-    --sidebar-nav-active: oklch(0.9612 0 0);
-    --sidebar-nav-muted: oklch(0.58 0.04 359);
-    --sidebar-popover: color-mix(in oklab, var(--primary) 10%, oklch(0.2002 0 0));
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(58.22% 0.2047 267.089);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.274 0.006 286.033);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.809 0.105 251.813);
+  --chart-2: oklch(0.623 0.214 259.815);
+  --chart-3: oklch(0.546 0.245 262.881);
+  --chart-4: oklch(0.488 0.243 264.376);
+  --chart-5: oklch(0.424 0.199 265.638);
+  /* Coolify's dark sidebar is brand-black (#120e1a); Orbit's brand is pink, so pink-black */
+  --sidebar: oklch(0.17 0.018 359);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(51.95% 0.24592 273.075);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: color-mix(in oklch, var(--sidebar), white 9%);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+  /* the pink counterparts of Coolify's lavender (#a391ff, #b9adff) and its tinted sidebar menus */
+  --sidebar-tint: oklch(67.758% 0.1701 293.443);
+  --sidebar-tint-foreground: oklch(0.82 0.09 359);
+  --sidebar-edge: oklch(0.74 0.15 359 / 10%);
+  --sidebar-wash: oklch(0.659 0.216 358.989 / 9%);
+  --sidebar-nav: oklch(79.394% 0.02283 297.22);
+  --sidebar-nav-active: oklch(96.115% 0.00011 271.152);
+  --sidebar-nav-muted: oklch(60.876% 0.02817 221.947);
+  --sidebar-popover: color-mix(in oklab, var(--primary) 10%, oklch(0.2002 0 0));
 }
 
 /* Account settings → Appearance → Font (lib/theme.tsx puts [data-font] on <html>; the font tiles set it too) */
 :root {
-    --font-ui: 'Noto Sans Variable', sans-serif;
+  --font-ui: "Noto Sans Variable", sans-serif;
 }
-[data-font='noto-sans'] {
-    --font-ui: 'Noto Sans Variable', sans-serif;
+[data-font="noto-sans"] {
+  --font-ui: "Noto Sans Variable", sans-serif;
 }
-[data-font='geist'] {
-    --font-ui: 'Geist Variable', sans-serif;
+[data-font="geist"] {
+  --font-ui: "Geist Variable", sans-serif;
 }
-[data-font='inter'] {
-    --font-ui: 'Inter Variable', sans-serif;
+[data-font="inter"] {
+  --font-ui: "Inter Variable", sans-serif;
 }
-[data-font='ibm-plex-sans'] {
-    --font-ui: 'IBM Plex Sans Variable', sans-serif;
+[data-font="ibm-plex-sans"] {
+  --font-ui: "IBM Plex Sans Variable", sans-serif;
 }
-[data-font='system'] {
-    --font-ui: ui-sans-serif, system-ui, sans-serif;
+[data-font="system"] {
+  --font-ui: ui-sans-serif, system-ui, sans-serif;
 }
-[data-font='literata'] {
-    --font-ui: 'Literata Variable', serif;
+[data-font="literata"] {
+  --font-ui: "Literata Variable", serif;
 }
-[data-font='mono'] {
-    --font-ui: 'Geist Mono Variable', ui-monospace, monospace;
+[data-font="mono"] {
+  --font-ui: "Geist Mono Variable", ui-monospace, monospace;
 }
 
 /* Account settings → Appearance → Text size: every rem size (Tailwind's text, spacing and radii) follows the root size */
-:root[data-text-size='small'] {
-    font-size: 87.5%;
+:root[data-text-size="small"] {
+  font-size: 87.5%;
 }
-:root[data-text-size='compact'] {
-    font-size: 93.75%;
+:root[data-text-size="compact"] {
+  font-size: 93.75%;
 }
-:root[data-text-size='large'] {
-    font-size: 112.5%;
+:root[data-text-size="large"] {
+  font-size: 112.5%;
 }
-:root[data-text-size='extra-large'] {
-    font-size: 125%;
+:root[data-text-size="extra-large"] {
+  font-size: 125%;
 }
 
 @layer base {
@@ -305,7 +305,7 @@
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-/* the "Orbit is unavailable" loader: one side of the logo lights up, then rests while the other three take their turn */
+/* the "Chizzgy is unavailable" loader: the mark pulses while the app waits on the server */
 @theme {
   --animate-orbit-chase: orbit-chase 1.6s ease-in-out infinite both;
 
@@ -323,7 +323,8 @@
 
 /* relation banner / newly added relation row: 180ms fade and a 4px drop on the strong ease-out */
 @theme {
-  --animate-relation-enter: relation-enter 180ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  --animate-relation-enter: relation-enter 180ms cubic-bezier(0.23, 1, 0.32, 1)
+    both;
 
   @keyframes relation-enter {
     from {
@@ -335,7 +336,8 @@
 
 /* new filter chip: 150ms fade + scale(0.97 → 1) on the strong ease-out; removal is instant */
 @theme {
-  --animate-filter-chip-enter: filter-chip-enter 150ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  --animate-filter-chip-enter: filter-chip-enter 150ms
+    cubic-bezier(0.23, 1, 0.32, 1) both;
 
   @keyframes filter-chip-enter {
     from {
@@ -347,7 +349,8 @@
 
 /* unsaved view changes: 180ms fade and a 4px rise on the strong ease-out */
 @theme {
-  --animate-view-bar-enter: view-bar-enter 180ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  --animate-view-bar-enter: view-bar-enter 180ms cubic-bezier(0.23, 1, 0.32, 1)
+    both;
 
   @keyframes view-bar-enter {
     from {
@@ -363,8 +366,10 @@
  * make it the containing block of fixed overlays). Reduced motion keeps only the fade (the global rule shortens it).
  */
 @theme {
-  --animate-composer-window-enter: composer-window-enter 200ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
-  --animate-composer-window-fade: composer-window-fade 200ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  --animate-composer-window-enter: composer-window-enter 200ms
+    cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  --animate-composer-window-fade: composer-window-fade 200ms
+    cubic-bezier(0.23, 1, 0.32, 1) backwards;
 
   @keyframes composer-window-enter {
     from {
@@ -416,15 +421,15 @@
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.659 0.216 358.989);
+    --primary: oklch(55.505% 0.24106 289.979);
     --secondary: oklch(0.967 0.001 286.375);
     --secondary-foreground: oklch(0.21 0.006 285.885);
     --muted: oklch(0.97 0 0);
     --muted-foreground: oklch(0.556 0 0);
     --accent: oklch(0.97 0 0);
     --accent-foreground: oklch(0.205 0 0);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
+    --border: oklch(92.191% 0.0001 271.152);
+    --input: oklch(92.191% 0.0001 271.152);
   }
 
   html[data-print-doc],
@@ -438,7 +443,11 @@
   }
 
   /* Everything that neither contains nor sits inside the page content goes. */
-  html[data-print-doc] body :not(:has([data-print-root])):not([data-print-root]):not([data-print-root] *) {
+  html[data-print-doc]
+    body
+    :not(:has([data-print-root])):not([data-print-root]):not(
+      [data-print-root] *
+    ) {
     display: none !important;
   }
 
@@ -480,10 +489,10 @@
     max-width: none !important;
     padding-inline: 0 !important;
   }
-  html[data-print-doc] [data-print-root] [data-slot='page-editor'] {
+  html[data-print-doc] [data-print-root] [data-slot="page-editor"] {
     margin-inline: 0 !important;
   }
-  html[data-print-doc] [data-print-root] [data-slot='page-editor'] .bn-editor {
+  html[data-print-doc] [data-print-root] [data-slot="page-editor"] .bn-editor {
     padding-inline: 0 !important;
   }
 
@@ -509,7 +518,7 @@
     --bn-colors-highlights-pink-text: #ad1a72;
     --bn-colors-highlights-pink-background: #f4dfeb;
   }
-  html[data-print-doc] [data-print-root] [data-slot='page-editor'] .bn-block {
+  html[data-print-doc] [data-print-root] [data-slot="page-editor"] .bn-block {
     --callout-strength: 100% !important;
   }
   html[data-print-doc] [data-print-root] {
@@ -523,10 +532,14 @@
     max-width: 100% !important;
     height: auto !important;
   }
-  html[data-print-doc] [data-print-root] :is(img, pre, tr, blockquote, .bn-file-block-content-wrapper) {
+  html[data-print-doc]
+    [data-print-root]
+    :is(img, pre, tr, blockquote, .bn-file-block-content-wrapper) {
     break-inside: avoid;
   }
-  html[data-print-doc] [data-print-root] :is(h1, h2, h3, h4, h5, h6, [data-content-type='heading']) {
+  html[data-print-doc]
+    [data-print-root]
+    :is(h1, h2, h3, h4, h5, h6, [data-content-type="heading"]) {
     break-after: avoid;
     break-inside: avoid;
   }
@@ -539,7 +552,7 @@
  */
 @layer base {
   @media print {
-    html[data-print-doc] [data-print-root] input[aria-label='Page title'] {
+    html[data-print-doc] [data-print-root] input[aria-label="Page title"] {
       font-size: 30px !important;
       line-height: 1.25 !important;
     }
@@ -552,22 +565,22 @@
  * h4 stays at 1em (16px): it is already the same size as the text. --prev-level is the size BlockNote
  * animates from when a heading level changes. The page-editor slot outranks BlockNote's stylesheet.
  */
-[data-slot='page-editor'] [data-content-type='heading'] {
+[data-slot="page-editor"] [data-content-type="heading"] {
   --level: 1.875em;
 }
-[data-slot='page-editor'] [data-content-type='heading'][data-level='2'] {
+[data-slot="page-editor"] [data-content-type="heading"][data-level="2"] {
   --level: 1.5em;
 }
-[data-slot='page-editor'] [data-content-type='heading'][data-level='3'] {
+[data-slot="page-editor"] [data-content-type="heading"][data-level="3"] {
   --level: 1.25em;
 }
-[data-slot='page-editor'] [data-prev-level='1'] {
+[data-slot="page-editor"] [data-prev-level="1"] {
   --prev-level: 1.875em;
 }
-[data-slot='page-editor'] [data-prev-level='2'] {
+[data-slot="page-editor"] [data-prev-level="2"] {
   --prev-level: 1.5em;
 }
-[data-slot='page-editor'] [data-prev-level='3'] {
+[data-slot="page-editor"] [data-prev-level="3"] {
   --prev-level: 1.25em;
 }
 
@@ -577,15 +590,20 @@
  * A width the user set is `previewWidth` (`width: Npx` on the wrapper); that picture still fills its box.
  * The page-editor slot outranks BlockNote's stylesheet, which loads later.
  */
-[data-slot='page-editor'] [data-content-type='image'] .bn-file-block-content-wrapper {
+[data-slot="page-editor"]
+  [data-content-type="image"]
+  .bn-file-block-content-wrapper {
   max-width: 100%;
 }
-[data-slot='page-editor'] [data-content-type='image'] .bn-visual-media {
+[data-slot="page-editor"] [data-content-type="image"] .bn-visual-media {
   width: auto;
   max-width: 100%;
   height: auto;
 }
-[data-slot='page-editor'] [data-content-type='image'] .bn-file-block-content-wrapper[style*='px'] .bn-visual-media {
+[data-slot="page-editor"]
+  [data-content-type="image"]
+  .bn-file-block-content-wrapper[style*="px"]
+  .bn-visual-media {
   width: 100%;
 }
 
@@ -595,7 +613,10 @@
  * other person is in, in their cursor color. The page scroller pads the text column by only 24px, so the marker hangs
  * from that edge and a "+n" pill grows left. The page-editor slot outranks BlockNote's stylesheet, which loads later.
  */
-[data-slot='page-editor'] .bn-editor .bn-collaboration-cursor__base[data-active] .bn-collaboration-cursor__label {
+[data-slot="page-editor"]
+  .bn-editor
+  .bn-collaboration-cursor__base[data-active]
+  .bn-collaboration-cursor__label {
   top: -1.3rem;
   padding: 0.125rem 0.375rem;
   border-radius: 4px 4px 4px 0;
@@ -604,11 +625,13 @@
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.16);
 }
 
-[data-slot='page-editor'] .bn-editor .bn-block-outer[data-collab-presence] {
+[data-slot="page-editor"] .bn-editor .bn-block-outer[data-collab-presence] {
   position: relative;
 }
 
-[data-slot='page-editor'] .bn-editor .bn-block-outer[data-collab-presence]::after {
+[data-slot="page-editor"]
+  .bn-editor
+  .bn-block-outer[data-collab-presence]::after {
   content: attr(data-collab-presence);
   position: absolute;
   top: 5px;
@@ -631,7 +654,9 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-slot='page-editor'] .bn-editor .bn-block-outer[data-collab-presence]::after {
+  [data-slot="page-editor"]
+    .bn-editor
+    .bn-block-outer[data-collab-presence]::after {
     animation: collab-presence-enter 150ms var(--ease-out);
   }
 }
@@ -644,7 +669,9 @@
 }
 
 @media print {
-  html[data-print-doc] [data-print-root] .bn-block-outer[data-collab-presence]::after {
+  html[data-print-doc]
+    [data-print-root]
+    .bn-block-outer[data-collab-presence]::after {
     display: none !important;
   }
 }
@@ -730,7 +757,8 @@ img.ProseMirror-separator {
    scrolls the field being typed in, so the toolbar covers it. Pin it to the top of the visual viewport instead, over
    the page header. Same `--bn-vv-*` variables BlockNote publishes; `html` outranks its unlayered rule. */
 html .bn-mobile-formatting-toolbar {
-  transform: translate(var(--bn-vv-left, 0px), var(--bn-vv-top, 0px)) scale(calc(1 / var(--bn-vv-scale, 1)));
+  transform: translate(var(--bn-vv-left, 0px), var(--bn-vv-top, 0px))
+    scale(calc(1 / var(--bn-vv-scale, 1)));
   transform-origin: left top;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: 0;
@@ -740,7 +768,7 @@ html .bn-mobile-formatting-toolbar {
    BlockNote's unlayered `.bn-shadcn svg:not([class*=size-]) { width: revert }` and `.bn-shadcn .bn-editor a` outrank
    the components' Tailwind sizes and colors there, so icons grow to their 24px attribute. `revert-layer` in this
    unlayered rule drops every unlayered value, so the components' utilities apply as they do outside the editor. */
-.bn-shadcn [data-editor-isolated] svg:not([class*='size-']) {
+.bn-shadcn [data-editor-isolated] svg:not([class*="size-"]) {
   width: revert-layer;
   height: revert-layer;
 }

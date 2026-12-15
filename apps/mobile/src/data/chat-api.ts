@@ -368,13 +368,13 @@ export async function klipyPage(client: OrbitClient, workspaceId: string, catalo
 
 /** Why the picker cannot show KLIPY's GIFs or stickers, in words. */
 export function klipyProblem(error: unknown): string {
-  if (error instanceof ApiProblem && error.code === 'klipy_not_configured') return 'GIFs and stickers from KLIPY are turned off on this Orbit.'
+  if (error instanceof ApiProblem && error.code === 'klipy_not_configured') return 'GIFs and stickers from KLIPY are turned off on this Chizzgy.'
   if (error instanceof ApiProblem && error.code === 'klipy_unavailable') return 'KLIPY did not answer. Try again in a moment.'
-  return error instanceof ApiProblem ? error.detail : 'Orbit did not answer. Check your connection and try again.'
+  return error instanceof ApiProblem ? error.detail : 'Chizzgy did not answer. Check your connection and try again.'
 }
 
 /**
- * The emojibase files the web picker loads, from the Orbit server's own copy. The path carries the version the web
+ * The emojibase files the web picker loads, from the Chizzgy server's own copy. The path carries the version the web
  * build bundles; when it moves, the load fails and the picker falls back to its built-in set.
  */
 export const EMOJIBASE_PATH = '/assets/emojibase-17.0.0/en'

@@ -5,7 +5,7 @@ async function api<T>(page: Page, path: string, method = 'GET', body?: unknown):
   return page.evaluate(async ({ path, method, body, contract }) => {
     const response = await fetch(path, {
       method,
-      headers: { 'Content-Type': 'application/json', 'X-Orbit-Contract': contract },
+      headers: { 'Content-Type': 'application/json', 'X-Chizzgy-Contract': contract },
       body: body === undefined ? undefined : JSON.stringify(body),
     })
     if (!response.ok) throw new Error(`${method} ${path}: ${response.status}`)
@@ -17,7 +17,7 @@ async function bootstrapOwner(page: Page) {
   const setupUrl = process.env.ORBIT_SETUP_URL
   if (!setupUrl) throw new Error('ORBIT_SETUP_URL must be provided by just e2e')
   await page.goto(setupUrl)
-  await page.getByLabel('Your name').fill('Orbit Owner')
+  await page.getByLabel('Your name').fill('Chizzgy Owner')
   await page.getByLabel('Email').fill('owner@orbit.test')
   await page.getByLabel('Password', { exact: true }).fill('correct horse battery staple')
   await page.getByRole('button', { name: 'Create root account' }).click()
@@ -28,7 +28,7 @@ async function bootstrapOwner(page: Page) {
   await page.getByRole('button', { name: 'Create project' }).click()
   await expect(page).toHaveURL(/\/tasks(?:\?|$)/)
 
-  await page.getByRole('button', { name: 'Account menu for Orbit Owner' }).click()
+  await page.getByRole('button', { name: 'Account menu for Chizzgy Owner' }).click()
   await page.getByRole('menuitem', { name: 'Log out' }).click()
   await expect(page).toHaveURL(/\/login$/)
   await page.getByLabel('Email').fill('owner@orbit.test')

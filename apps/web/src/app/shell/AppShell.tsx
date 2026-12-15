@@ -80,7 +80,7 @@ function Shell() {
   const live = useWorkspaceEvents(workspace.id)
   const { total: chatBadge, unread: chatUnread } = useChatBadges()
   const mailEnabled = useMailEnabled()
-  // Orbit Cloud: Mail is still in beta there
+  // Chizzgy Cloud: Mail is still in beta there
   const mailBeta = useBillingEnabled()
   const mailBadge = useMailInboxUnread()
   // The tab icon gets a dot while chat, mail or the Inbox has something unread. A guest has only chat.
@@ -101,7 +101,7 @@ function Shell() {
   // Collapsed or on a phone, the page keeps its list beside the content.
   const desktop = useSyncExternalStore(subscribeDesktop, isDesktop)
   const { pathname, search } = useLocation()
-  // Orbit opened on another page than Home: it stays there, and Home no longer sends it to the start page
+  // Chizzgy opened on another page than Home: it stays there, and Home no longer sends it to the start page
   useEffect(() => {
     if (pathname !== '/') decideStartPage()
   }, [pathname])

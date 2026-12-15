@@ -78,7 +78,7 @@ function parts(item: SearchItem, context: RowContext): RowParts {
         glyph: status ? <TaskStatusIcon status={status} size={14} /> : icon(SquareCheck),
         title: <Highlighted text={item.title} ranges={item.title_highlights} />,
         detail: item.snippet ? <Highlighted text={item.snippet} ranges={item.snippet_highlights} /> : undefined,
-        // the ID names the project too (ORB-10 is Orbit's)
+        // the ID names the project too (ORB-10 is Chizzgy's)
         meta: <span title={item.project_name}>{identifierOf(item.project_key, item.number)}</span>,
       }
     }

@@ -86,7 +86,7 @@ function Preview({ face, fitImage }: { face: CardFace; fitImage: boolean }) {
     <View className="aspect-[3/2] w-full overflow-hidden border-b border-border bg-muted">
       {face.kind === 'image' ? (
         <Image
-          // an image on another server loads through Orbit, which hides the reader from it
+          // an image on another server loads through Chizzgy, which hides the reader from it
           source={image(proxiedImageUrl(face.url, new URL(session.server).origin))}
           resizeMode={fitImage ? 'contain' : 'cover'}
           className="size-full"

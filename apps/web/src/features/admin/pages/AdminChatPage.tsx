@@ -70,7 +70,7 @@ function KlipyCard({ keySet, locked }: { keySet: boolean; locked: boolean }) {
       >
         <Field>
           <FieldLabel htmlFor={`${id}-key`}>
-            KLIPY API key <InfoTip text="Create an app at partner.klipy.com and copy its API key. Orbit stores it encrypted and never shows it again." />
+            KLIPY API key <InfoTip text="Create an app at partner.klipy.com and copy its API key. Chizzgy stores it encrypted and never shows it again." />
           </FieldLabel>
           <PasswordInput
             id={`${id}-key`}

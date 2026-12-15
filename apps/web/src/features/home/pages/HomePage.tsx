@@ -176,7 +176,7 @@ export function HomePage() {
     ),
   }
 
-  // Home does not flash before Orbit moves to the start page
+  // Home does not flash before Chizzgy moves to the start page
   if (deciding) return null
 
   return (

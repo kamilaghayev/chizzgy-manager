@@ -114,7 +114,7 @@ test('the upload posts the zip as the `file` field with credentials and reports 
   const pending = uploadObsidianArchive('workspace-1', vault(), { onProgress: (fraction) => progress.push(fraction) })
   const request = FakeXhr.sent[0]
   expect([request.method, request.url]).toEqual(['POST', base])
-  expect(request.headers).toEqual({ 'X-Orbit-Contract': CONTRACT_ID })
+  expect(request.headers).toEqual({ 'X-Chizzgy-Contract': CONTRACT_ID })
   expect(request.withCredentials).toBe(true)
   expect((request.body!.get('file') as File).name).toBe('vault.zip')
   request.progress(1, 4)

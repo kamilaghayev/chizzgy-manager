@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router'
 import { SidebarRight2 } from 'reicon-react'
+import { BrandMark } from '@/components/common/BrandMark'
 import { Button } from '@/components/ui/button'
 import { useIsGuest } from '@/features/workspaces/permissions'
 import { ActivityBell } from './ActivityBell'
@@ -20,7 +21,7 @@ export function Topbar({ onOpenDrawer, inboxUnread = false }: { onOpenDrawer: ()
     <header className="hidden shrink-0 items-center justify-between gap-4 border-b border-border bg-card px-4 py-3 max-[899px]:flex">
       <div className="flex min-w-0 flex-1 items-center gap-2.5">
         <Link to="/" aria-label="Home" className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted transition-opacity hover:opacity-80">
-          <img src="/logo.svg" alt="" className="size-[18px]" />
+          <BrandMark size={18} />
         </Link>
         <WorkspaceSwitcher topbar />
       </div>
