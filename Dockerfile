@@ -29,13 +29,16 @@ COPY apps/server/migrations/ apps/server/migrations/
 COPY packages/api/embed.go packages/api/
 COPY packages/api/src/generated/openapi.json packages/api/src/generated/
 COPY apps/web/embed.go apps/web/embed_none.go apps/web/
+COPY apps/web/package.json apps/web/package.json
 COPY --from=web /src/apps/web/dist/ apps/web/dist/
-# `[workspace.package] version` in Cargo.toml (scripts/version.sh), as the Rust image: schema_migrations records it.
+# Version string embedded in the binary (Admin → General). Prefer --build-arg ORBIT_VERSION;
+# if unset (Coolify often omits it), fall back to apps/web/package.json.
 ARG ORBIT_VERSION TARGETOS TARGETARCH
-RUN test -n "$ORBIT_VERSION" || { echo 'Set --build-arg ORBIT_VERSION=$(scripts/version.sh)' >&2; exit 1; }
 RUN --mount=type=cache,target=/root/.cache/go-build \
-    CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -tags webdist \
-      -ldflags "-s -w -X main.version=$ORBIT_VERSION" -o /orbit ./server/cmd/orbit
+    VERSION="${ORBIT_VERSION:-$(sed -n 's/^  "version": "\([^"]*\)",$/\1/p' apps/web/package.json | head -n 1)}" \
+    && test -n "$VERSION" || { echo 'Set --build-arg ORBIT_VERSION or apps/web/package.json version' >&2; exit 1; } \
+    && CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -tags webdist \
+      -ldflags "-s -w -X main.version=$VERSION" -o /orbit ./server/cmd/orbit
 
 FROM alpine:3.23
 RUN apk add --no-cache bash ca-certificates tzdata postgresql-client sqlite \

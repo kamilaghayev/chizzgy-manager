@@ -2,6 +2,9 @@ services:
   orbit:
     build:
       context: ..
+      args:
+        # Coolify / compose must pass this; Dockerfile embeds it as the server version.
+        ORBIT_VERSION: ${ORBIT_VERSION:-0.6.0}
     image: ${ORBIT_IMAGE:-orbit:local}
     restart: unless-stopped
     read_only: true
