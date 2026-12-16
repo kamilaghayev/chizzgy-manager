@@ -1,8 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
+import { Image } from 'expo-image'
 import * as WebBrowser from 'expo-web-browser'
 import { useState } from 'react'
 import { Linking, Platform, ScrollView, View } from 'react-native'
 
+import { AuthMascots } from '../components/AuthMascots'
 import { Select } from '../components/settings/Shell'
 import { accountKeys, authOptions } from '../data/account-api'
 import { useDebounced } from '../hooks/debounced'
@@ -142,15 +144,37 @@ export default function SignInScreen() {
       // the web sign-in's soft accent glow from the top edge
       style={{ backgroundImage: `radial-gradient(ellipse 60% 45% at 50% 0%, ${alpha(colors.primary, 0.14)}, transparent)` }}
     >
+      {/* Chizzgy bottom background pattern feathered smoothly upward */}
+      <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: '100%', overflow: 'hidden' }}>
+        <Image
+          source={require('../../assets/mascots/chizzgy-pattern.svg')}
+          contentFit="cover"
+          contentPosition="bottom"
+          style={{ width: '100%', height: '100%', opacity: 1, transform: [{ translateY: 350 }, { scale: 1.26 }] }}
+        />
+        <View
+          style={{
+            position: 'absolute',
+            top: 0,
+            right: 0,
+            bottom: 0,
+            left: 0,
+            backgroundImage: `linear-gradient(to bottom, ${colors.background} 0%, ${alpha(colors.background, 0.15)} 15%, transparent 100%)`,
+          }}
+        />
+      </View>
       {/* the keyboard insets the scroll view natively, so the card stays still and the focused field scrolls into view */}
-      <ScrollView contentContainerClassName="grow justify-center p-6" keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
+      <ScrollView contentContainerClassName="grow justify-center px-6 pt-16 pb-6" keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
         {/* the web `AuthForm`: a header, then an inset panel with the fields and actions */}
         <View className="w-full max-w-115 self-center rounded-xl border border-border bg-card shadow-lg">
-          <View className="gap-1 px-6 pt-6 pb-5">
-            <Text className="font-noto-semibold text-[20px] leading-[28px]">{title}</Text>
-            <Text className="text-[13px] leading-[19.5px] text-muted-foreground">{subtitle}</Text>
+          <View className="relative px-6 pt-6 pb-5">
+            <View className="z-10 max-w-[58%] gap-1">
+              <Text className="font-noto-semibold text-[20px] leading-[28px]">{title}</Text>
+              <Text className="text-[13px] leading-[19.5px] text-muted-foreground">{subtitle}</Text>
+            </View>
+            <AuthMascots />
           </View>
-          <View className="-mx-px -mb-px gap-4 rounded-xl border border-border bg-background/40 p-6">
+          <View className="z-10 -mx-px -mb-px gap-4 rounded-xl border border-border bg-background/40 p-6">
             {step.name === 'credentials' ? (
               <>
                 <View className="gap-2">

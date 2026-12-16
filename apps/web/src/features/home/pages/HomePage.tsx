@@ -13,6 +13,7 @@ import { Pane } from "@/components/common/Pane";
 import { Emoji } from "@/components/common/Emoji";
 import { TaskStatusIcon } from "@/features/tasks/components/TaskStatusIcon";
 import { useCurrentUser } from "@/features/auth/api";
+import { AuthPattern } from "@/features/auth/components/AuthPattern";
 import { useWorkspace } from "@/features/workspaces/workspaceContext";
 import { useMembers } from "@/features/workspaces/api";
 import { useAllStatuses, useProjects } from "@/features/tasks/api/projects";
@@ -169,80 +170,6 @@ function HomeCard({
       </div>
     </section>
   );
-}
-
-// Same curve as the old CSS gradient, times the strip's 10% strength.
-// A plain gradient at this strength has only a handful of 8-bit alpha
-// steps, and each step is a horizontal slice. Ordered dither mixes the
-// two neighboring steps so the slices disappear.
-const PATTERN_FADE_STOPS: ReadonlyArray<readonly [number, number]> = [
-  [0.1, 0],
-  [0.24, 0.004],
-  [0.36, 0.014],
-  [0.48, 0.03],
-  [0.58, 0.055],
-  [0.68, 0.1],
-  [0.78, 0.17],
-  [0.88, 0.26],
-  [0.94, 0.36],
-  [1, 0.5],
-];
-const PATTERN_STRENGTH = 0.1;
-const BAYER_8 = [
-  0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36,
-  14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41,
-  51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23,
-  61, 29, 53, 21,
-];
-
-function patternFadeAlpha(t: number) {
-  const stops = PATTERN_FADE_STOPS;
-  if (t <= stops[0][0]) return stops[0][1] * PATTERN_STRENGTH;
-  for (let i = 0; i < stops.length - 1; i++) {
-    const [start, startAlpha] = stops[i];
-    const [end, endAlpha] = stops[i + 1];
-    if (t > end) continue;
-    const mix = (t - start) / (end - start);
-    return (startAlpha + (endAlpha - startAlpha) * mix) * PATTERN_STRENGTH;
-  }
-  return stops[stops.length - 1][1] * PATTERN_STRENGTH;
-}
-
-let patternFadeUrl: string | undefined;
-
-function patternFadeMask() {
-  if (patternFadeUrl) return patternFadeUrl;
-  if (typeof document === "undefined") {
-    return "linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.03))";
-  }
-  const width = 128;
-  const height = 768;
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
-  const context = canvas.getContext("2d");
-  if (!context) {
-    return "linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.03))";
-  }
-  const image = context.createImageData(width, height);
-  const data = image.data;
-  for (let y = 0; y < height; y++) {
-    const alpha = patternFadeAlpha(y / (height - 1)) * 255;
-    const base = Math.floor(alpha);
-    const fraction = alpha - base;
-    for (let x = 0; x < width; x++) {
-      const threshold = (BAYER_8[((y & 7) << 3) + (x & 7)] + 0.5) / 64;
-      const value = Math.min(255, base + (fraction >= threshold ? 1 : 0));
-      const index = (y * width + x) * 4;
-      data[index] = 255;
-      data[index + 1] = 255;
-      data[index + 2] = 255;
-      data[index + 3] = value;
-    }
-  }
-  context.putImageData(image, 0, 0);
-  patternFadeUrl = `url("${canvas.toDataURL("image/png")}")`;
-  return patternFadeUrl;
 }
 
 export function HomePage() {
@@ -403,8 +330,6 @@ export function HomePage() {
   // Home does not flash before Chizzgy moves to the start page
   if (deciding) return null;
 
-  const patternFade = patternFadeMask();
-
   return (
     <div className="flex min-h-0 min-w-0 flex-1 overflow-hidden bg-background">
       <Pane>
@@ -457,35 +382,7 @@ export function HomePage() {
                   ))}
               </div>
             </div>
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-120 w-full overflow-hidden"
-              style={{
-                maskImage: patternFade,
-                WebkitMaskImage: patternFade,
-                maskSize: "64px 100%",
-                WebkitMaskSize: "64px 100%",
-                maskRepeat: "repeat",
-                WebkitMaskRepeat: "repeat",
-              }}
-            >
-              <div
-                className="absolute inset-0 bg-primary"
-                style={{
-                  scale: 2,
-                  transformOrigin: "center",
-                  maskImage: "url('/pattern.svg')",
-                  WebkitMaskImage: "url('/pattern.svg')",
-                  maskMode: "luminance",
-                  maskSize: "cover",
-                  WebkitMaskSize: "cover",
-                  maskPosition: "center",
-                  WebkitMaskPosition: "center",
-                  maskRepeat: "no-repeat",
-                  WebkitMaskRepeat: "no-repeat",
-                }}
-              />
-            </div>
+            <AuthPattern className="auth-pattern-wrap--contained" />
           </div>
         </div>
       </Pane>
