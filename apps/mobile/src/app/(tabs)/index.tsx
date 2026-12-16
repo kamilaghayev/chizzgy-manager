@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { Image } from 'expo-image'
 import { type Href, router } from 'expo-router'
 import * as WebBrowser from 'expo-web-browser'
 import { Fragment, type ReactNode, useState } from 'react'
@@ -142,6 +143,25 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView edges={['left', 'right']} className="flex-1 bg-background">
+      {/* Chizzgy bottom background pattern feathered smoothly upward */}
+      <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: '100%', overflow: 'hidden' }}>
+        <Image
+          source={require('../../../assets/mascots/chizzgy-pattern.svg')}
+          contentFit="cover"
+          contentPosition="bottom"
+          style={{ width: '100%', height: '100%', opacity: 1, transform: [{ translateY: 350 }, { scale: 1.26 }] }}
+        />
+        <View
+          style={{
+            position: 'absolute',
+            top: 0,
+            right: 0,
+            bottom: 0,
+            left: 0,
+            backgroundImage: `linear-gradient(to bottom, ${colors.background} 0%, ${alpha(colors.background, 0.15)} 15%, transparent 100%)`,
+          }}
+        />
+      </View>
       <ScrollView
         contentContainerClassName="px-4 pt-8 pb-6 gap-6"
         refreshControl={<PullRefresh onRefresh={() => refresh()} />}

@@ -211,9 +211,9 @@ function buildColoredPieces(svgRaw: string): Array<{ d: string; colorIndex: numb
 const COLORED_PIECES = buildColoredPieces(chizzgyPatternRaw)
 
 /** Chizzgy bottom background pattern feathered smoothly upward, with per-piece Chizzgy color hover glow. */
-export function AuthPattern() {
+export function AuthPattern({ className }: { className?: string }) {
   return (
-    <div aria-hidden="true" className="auth-pattern-wrap">
+    <div aria-hidden="true" className={className ? `auth-pattern-wrap ${className}` : 'auth-pattern-wrap'}>
       <svg
         viewBox="0 0 2299.43 1266.29"
         preserveAspectRatio="xMidYMax slice"
