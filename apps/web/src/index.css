@@ -783,3 +783,22 @@ html .bn-mobile-formatting-toolbar {
   margin: revert-layer;
   padding: revert-layer;
 }
+
+@font-face {
+  font-family: "KK Topo";
+  src: url("./features/auth/assets/KK-Topo-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.auth-brand-title {
+  font-family: "KK Topo", var(--font-ui);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  text-box-trim: trim-both;
+  text-box-edge: ex alphabetic;
+}

@@ -131,9 +131,9 @@ export default function SignInScreen() {
 
   const credentials = step.name === 'credentials'
   const linking = step.name === 'password' ? providerLabel(step.challenge.provider, options.data?.oidc_name) : null
-  const title = credentials ? 'Chizzgy' : linking ? `Connect ${linking}` : 'Two-factor code'
+  const title = credentials ? 'chizzgy' : linking ? `Connect ${linking}` : 'Two-factor code'
   const subtitle = credentials
-    ? 'Sign in to your tasks, docs, mail and chat.'
+    ? 'Sign in to your workspace.'
     : step.name === 'password'
       ? `An Chizzgy account for ${step.challenge.email} already exists. Enter its password to connect your ${linking} account. You only do this once.`
       : 'Enter the 6-digit code from your authenticator app, or a recovery code.'
@@ -168,8 +168,21 @@ export default function SignInScreen() {
         {/* the web `AuthForm`: a header, then an inset panel with the fields and actions */}
         <View className="w-full max-w-115 self-center rounded-xl border border-border bg-card shadow-lg">
           <View className="relative px-6 pt-6 pb-5">
-            <View className="z-10 max-w-[58%] gap-1">
-              <Text className="font-noto-semibold text-[20px] leading-[28px]">{title}</Text>
+            <View className="z-10 max-w-[58%] gap-1.5">
+              <View className="flex-row items-center gap-1">
+                <Image
+                  source={require('../../assets/mascots/chizzgy-logo.png')}
+                  contentFit="contain"
+                  tintColor={colors.foreground}
+                  style={{ width: 28, height: 28 }}
+                />
+                <Text
+                  className={credentials ? 'text-[23px] leading-[24px]' : 'font-noto-semibold text-[20px] leading-[28px]'}
+                  style={credentials ? { fontFamily: 'KK-Topo-Regular', letterSpacing: 0.9 } : undefined}
+                >
+                  {title}
+                </Text>
+              </View>
               <Text className="text-[13px] leading-[19.5px] text-muted-foreground">{subtitle}</Text>
             </View>
             <AuthMascots />
