@@ -20,8 +20,9 @@ services:
       ORBIT_ENV: production
       # Full origin with https:// — Orbit has no ORBIT_DOMAIN (Coolify must not inject that name).
       ORBIT_PUBLIC_ORIGIN: ${ORBIT_PUBLIC_ORIGIN:?Set ORBIT_PUBLIC_ORIGIN=https://space.chizzgy.com}
-      # Coolify proxy lives on Docker private ranges; include loopback for healthchecks.
-      ORBIT_TRUSTED_PROXIES: ${ORBIT_TRUSTED_PROXIES:-10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,127.0.0.1/32}
+      # Hardcoded: Coolify must not inject ORBIT_TRUSTED_PROXIES (a trailing "." makes the CIDR invalid).
+      # Private Docker ranges cover the Coolify proxy; 127.0.0.1/32 is the in-container healthcheck.
+      ORBIT_TRUSTED_PROXIES: "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,127.0.0.1/32"
       ORBIT_APP_KEY: ${ORBIT_APP_KEY:?Set ORBIT_APP_KEY in Coolify}
     volumes:
       - type: tmpfs
