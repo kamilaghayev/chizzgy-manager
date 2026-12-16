@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import { ApiProblem } from '@orbit/api/problem'
 import { BrandMark } from '@/components/common/BrandMark'
+import chizzgyLogo from '@/features/auth/assets/chizzgy-logo.png'
 import { AuthMascots } from '@/features/auth/components/AuthMascots'
 import { AuthPattern } from '@/features/auth/components/AuthPattern'
 import { Button } from '@/components/ui/button'
@@ -40,8 +41,11 @@ export function AuthForm({ title, description, children, error, pending, submitL
       void onSubmit().catch(() => undefined)
     }}>
       <header className="relative grid gap-1 px-6 pt-6 pb-5">
-        <div className="relative z-10 grid max-w-[52%] gap-1">
-          <h1 className="text-xl font-semibold">{title}</h1>
+        <div className="relative z-10 grid max-w-[52%] gap-1.5">
+          <h1 className="flex items-center gap-1 text-xl font-semibold">
+            <img src={chizzgyLogo} alt="" decoding="async" draggable={false} className="size-7 shrink-0 object-contain invert dark:invert-0" />
+            <span className={title.toLowerCase() === 'chizzgy' ? 'auth-brand-title' : undefined}>{title}</span>
+          </h1>
           {description ? <p className="text-[0.8125rem] text-muted-foreground">{description}</p> : null}
         </div>
         <AuthMascots />

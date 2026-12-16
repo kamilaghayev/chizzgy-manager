@@ -41,7 +41,7 @@ export function LoginPage() {
   const showPasskey = options.data?.passkeys_enabled === true && passkeysSupported()
   const passkeyError = passkey.error && !isPasskeyCancel(passkey.error) ? passkey.error : null
   return (
-    <AuthForm title="Chizzgy" description="Sign in to your tasks, docs, mail and chat." error={mutation.error ?? passkeyError ?? returnError} pending={mutation.isPending || passkey.isPending} submitLabel="Sign in" onSubmit={async () => {
+    <AuthForm title="Chizzgy" description="Sign in to your workspace." error={mutation.error ?? passkeyError ?? returnError} pending={mutation.isPending || passkey.isPending} submitLabel="Sign in" onSubmit={async () => {
       setReturnError(null)
       passkey.reset()
       const response = await mutation.mutateAsync({ email, password })

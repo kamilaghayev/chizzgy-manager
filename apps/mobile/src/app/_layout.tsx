@@ -65,7 +65,13 @@ export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
 }
 
 export default function RootLayout() {
-  const [fontsLoaded, fontError] = useFonts({ NotoSans_400Regular, NotoSans_500Medium, NotoSans_600SemiBold, NotoSans_700Bold })
+  const [fontsLoaded, fontError] = useFonts({
+    NotoSans_400Regular,
+    NotoSans_500Medium,
+    NotoSans_600SemiBold,
+    NotoSans_700Bold,
+    'KK-Topo-Regular': require('../../assets/fonts/KK-Topo-Regular.ttf'),
+  })
   return (
     <QueryClientProvider client={queryClient}>
       <SessionProvider>
