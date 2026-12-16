@@ -783,3 +783,188 @@ html .bn-mobile-formatting-toolbar {
   margin: revert-layer;
   padding: revert-layer;
 }
+
+/* Chizzgy auth card mascot squad: perched on the right of the header, heads overflowing above the card,
+   popping up front-to-back (front → sides → back) on every visit.
+   Manuel ayar rehberi (her karakter icin):
+     --x      : yatay konum (negatif = sola, pozitif = saga)
+     --y      : dikey konum (negatif = asagi, pozitif = yukari)
+     --scale  : boyut olcegi (1 = varsayilan 140px, 1.2 = %20 buyuk, 0.8 = %20 kucuk)
+     --rotate : dondurme acisi (orn. -6deg, 0deg, 8deg)
+     --delay  : giris animasyonu gecikmesi (ms)
+     z-index  : katman sirasi (buyuk olan onde durur) */
+@keyframes auth-squad-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 115%, 0) scale(0.76);
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.auth-squad {
+  --squad-right: 2px;
+  --squad-bottom: 0px;
+  --squad-scale: 1;
+
+  position: absolute;
+  right: var(--squad-right);
+  bottom: var(--squad-bottom);
+  width: 235px;
+  height: 210px;
+  transform: scale(var(--squad-scale));
+  transform-origin: bottom right;
+  clip-path: inset(-160px -100px 0px -100px);
+  z-index: 5;
+}
+
+.auth-squad-slot {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 140px;
+  margin-left: -70px;
+  transform-origin: bottom center;
+  transform: translate3d(var(--x, 0px), calc(-1 * var(--y, 0px)), 0) rotate(var(--rotate, 0deg))
+    scaleX(calc(var(--flip, 1) * var(--scale, 1))) scaleY(var(--scale, 1));
+}
+
+.auth-squad-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transform-origin: bottom center;
+  filter: drop-shadow(0 6px 12px rgb(0 0 0 / 35%));
+  will-change: transform, opacity;
+  animation-name: auth-squad-pop;
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation-delay: var(--delay, 0ms);
+  animation-fill-mode: backwards;
+}
+
+/* 1. Mor (en on, orta) */
+.auth-squad-mascot--purple {
+  --x: 0px;
+  --y: -14px;
+  --scale: 1.14;
+  --rotate: 0deg;
+  --flip: 1;
+  --delay: 100ms;
+  z-index: 3;
+}
+
+/* 2. Pembe (orta sira, sag) */
+.auth-squad-mascot--pink {
+  --x: 65px;
+  --y: -10px;
+  --scale: 1.12;
+  --rotate: 0deg;
+  --flip: 1;
+  --delay: 230ms;
+  z-index: 2;
+}
+
+/* 3. Turuncu (orta sira, sol) */
+.auth-squad-mascot--orange {
+  --x: -76px;
+  --y: -28px;
+  --scale: 1.14;
+  --rotate: 0deg;
+  --flip: 1;
+  --delay: 350ms;
+  z-index: 2;
+}
+
+/* 4. Yesil (arka sira, sag) */
+.auth-squad-mascot--green {
+  --x: 61px;
+  --y: 45px;
+  --scale: 1.1;
+  --rotate: -8deg;
+  --flip: -1;
+  --delay: 470ms;
+  z-index: 1;
+}
+
+/* 5. Mavi (arka sira, sol) */
+.auth-squad-mascot--blue {
+  --x: -23px;
+  --y: 19px;
+  --scale: 1.2;
+  --rotate: -2deg;
+  --flip: -1;
+  --delay: 590ms;
+  z-index: 1;
+}
+
+@media (max-width: 440px) {
+  .auth-squad {
+    --squad-right: 0px;
+    --squad-scale: 0.76;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-squad-img {
+    animation: none;
+  }
+}
+
+/* Chizzgy auth background pattern: anchored at the bottom and feathered smoothly upward. */
+.auth-pattern-wrap {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to top, rgb(0 0 0 / 1) 0%, rgb(0 0 0 / 0.85) 85%, transparent 100%);
+  mask-image: linear-gradient(to top, rgb(0 0 0 / 1) 0%, rgb(0 0 0 / 0.85) 85%, transparent 100%);
+}
+
+.auth-pattern-img {
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  transform: translate3d(0px, 734px, 0) scale(1.26);
+  transform-origin: center bottom;
+}
+
+.auth-pattern-piece {
+  fill: #0d0d0d;
+  pointer-events: visiblePainted;
+  transition: fill 550ms ease-out;
+}
+
+.auth-pattern-piece:hover {
+  transition: fill 100ms ease-out;
+}
+
+.auth-pattern-piece--0:hover {
+  fill: #ff71ab;
+}
+
+.auth-pattern-piece--1:hover {
+  fill: #b4df41;
+}
+
+.auth-pattern-piece--2:hover {
+  fill: #21cbf9;
+}
+
+.auth-pattern-piece--3:hover {
+  fill: #ff4412;
+}
+
+.auth-pattern-piece--4:hover {
+  fill: #7f37fb;
+}

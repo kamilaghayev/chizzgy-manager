@@ -1,6 +1,8 @@
 import { useId } from 'react'
 import { ApiProblem } from '@orbit/api/problem'
 import { BrandMark } from '@/components/common/BrandMark'
+import { AuthMascots } from '@/features/auth/components/AuthMascots'
+import { AuthPattern } from '@/features/auth/components/AuthPattern'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/ui/password-input'
@@ -17,8 +19,9 @@ export function AuthInput({ label, value, onChange, type = 'text', required = tr
 export function AuthCard({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     // body hides overflow (the app shell scrolls its own panes), so a card taller than the window scrolls here.
-    <main className="grid h-full place-items-center overflow-y-auto bg-background bg-[radial-gradient(ellipse_60%_45%_at_50%_0%,color-mix(in_oklch,var(--primary)_14%,transparent),transparent)] p-6">
-      <section data-slot="auth-card" className={cn('w-[min(100%,460px)] rounded-xl border bg-card p-6 shadow-lg', className)}>{children}</section>
+    <main className="relative grid h-full place-items-center overflow-y-auto bg-background bg-[radial-gradient(ellipse_60%_45%_at_50%_0%,color-mix(in_oklch,var(--primary)_14%,transparent),transparent)] px-6 pt-24 pb-10">
+      <AuthPattern />
+      <section data-slot="auth-card" className={cn('relative z-10 w-[min(100%,460px)] rounded-xl border bg-card p-6 shadow-lg', className)}>{children}</section>
     </main>
   )
 }
@@ -36,11 +39,14 @@ export function AuthForm({ title, description, children, error, pending, submitL
       if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
       void onSubmit().catch(() => undefined)
     }}>
-      <header className="grid gap-1 px-6 pt-6 pb-5">
-        <h1 className="text-xl font-semibold">{title}</h1>
-        {description ? <p className="text-[0.8125rem] text-muted-foreground">{description}</p> : null}
+      <header className="relative grid gap-1 px-6 pt-6 pb-5">
+        <div className="relative z-10 grid max-w-[52%] gap-1">
+          <h1 className="text-xl font-semibold">{title}</h1>
+          {description ? <p className="text-[0.8125rem] text-muted-foreground">{description}</p> : null}
+        </div>
+        <AuthMascots />
       </header>
-      <div className={cn('-mx-px grid gap-4 rounded-xl border bg-background/40 p-6', !footer && '-mb-px')}>
+      <div className={cn('relative z-10 -mx-px grid gap-4 rounded-xl border bg-background/40 p-6', !footer && '-mb-px')}>
         {children}
         {error ? <p className="text-[0.8125rem] text-destructive" role="alert">{error instanceof ApiProblem ? error.detail : 'The server could not complete the request.'}</p> : null}
         <div className="grid gap-3"><Button type="submit" size="lg" disabled={pending}>{pending ? 'Please wait…' : submitLabel}</Button>{actions}</div>
