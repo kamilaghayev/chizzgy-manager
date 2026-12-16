@@ -1,16 +1,17 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from '@/app/App'
-import { Providers } from '@/app/Providers'
-import { bindVisibleViewport } from '@/lib/visibleViewport'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+import "./animations.css";
+import App from "@/app/App";
+import { Providers } from "@/app/Providers";
+import { bindVisibleViewport } from "@/lib/visibleViewport";
 
-bindVisibleViewport()
+bindVisibleViewport();
 
-createRoot(document.getElementById('root')!).render(
+createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <Providers>
       <App />
     </Providers>
-  </StrictMode>,
-)
+  </StrictMode>
+);
